@@ -9,16 +9,16 @@
 
 \* 两位作者对论文贡献相同。
 
-> 译稿按本地 PDF 的句子与段落顺序翻译摘要、正文、致谢、附录 A–D、图表说明及脚注，保留原公式、图表、算法编号与作者—年份引用。参考文献共 61 条，见原 PDF 第 12–13 页。
+> 译稿按本地 PDF 的句子与段落顺序翻译摘要、正文、致谢、附录 A–D、图表说明及脚注，保留原公式、图表和算法编号。参考文献按原 PDF 第 12–13 页的顺序收录，共 61 条，文中编号可跳转至对应条目。
 > splatting 译为“泼溅”，指将图元投影后的覆盖贡献写入图像；splat 视语境译为“泼溅图元”或“泼溅”。radiance field 译为“辐射场”，novel-view synthesis 译为“新视角合成”，rasterization 译为“光栅化”，densification 译为“增密”，transmittance 译为“透射率”。
 > 插图从本地 PDF 裁切，图内英文保留并在图注下说明。表格以 Markdown 转写。最先进水平和性能比较均指论文发表时的实验语境。
 > **译注：** 本地 PDF 首页的 ACM 引用格式和版权栏留有模板字段（2018、卷期 0、文章号 0 及占位 DOI）；论文页脚标注 2023 年 8 月、第 42 卷第 4 期。正式出版 DOI 为 [10.1145/3592433](https://doi.org/10.1145/3592433)。
 
 ![图 1](3DGS_译文图像/figure_01.png)
 
-**图 1：** 我们的方法能实时渲染辐射场，质量与此前效果最佳的方法 [Barron et al. 2022] 相当，所需优化时间则可与此前最快的方法 [Fridovich-Keil and Yu et al. 2022; Müller et al. 2022] 相比。
+**图 1：** 我们的方法能实时渲染辐射场，质量与此前效果最佳的方法 <sup>[&#91;3&#93;](#ref-3)</sup> 相当，所需优化时间则可与此前最快的方法 <sup>[&#91;13&#93;](#ref-13)[&#91;32&#93;](#ref-32)</sup> 相比。
 实现这一性能的关键是把新颖的 3D 高斯场景表示与实时可微渲染器结合起来，从而显著加速场景优化和新视角合成。
-当训练时间与 InstantNGP [Müller et al. 2022] 相当时，我们的质量与之接近；该质量已是其所能达到的上限，而我们训练 51 分钟即可达到当时最先进的质量，甚至略优于 Mip-NeRF360 [Barron et al. 2022]。
+当训练时间与 InstantNGP <sup>[&#91;32&#93;](#ref-32)</sup> 相当时，我们的质量与之接近；该质量已是其所能达到的上限，而我们训练 51 分钟即可达到当时最先进的质量，甚至略优于 Mip-NeRF360 <sup>[&#91;3&#93;](#ref-3)</sup>。
 
 *图中文字：* Ground Truth 为真值；Ours 为本文方法；Train 为训练时间，PSNR 为峰值信噪比，fps 为每秒帧数。
 
@@ -39,23 +39,23 @@
 
 网格和点是最常见的三维场景表示，因为它们是显式的，适合使用 GPU／CUDA 进行快速光栅化。
 相比之下，近期的神经辐射场（NeRF）方法建立在连续场景表示之上，通常通过体积光线步进来优化多层感知机（MLP），以便为拍摄得到的场景合成新视角。
-同样，当时效率最高的辐射场方案使用连续表示，具体通过插值体素网格 [Fridovich-Keil and Yu et al. 2022]、哈希网格 [Müller et al. 2022] 或点 [Xu et al. 2022] 中存储的值来实现。
+同样，当时效率最高的辐射场方案使用连续表示，具体通过插值体素网格 <sup>[&#91;13&#93;](#ref-13)</sup>、哈希网格 <sup>[&#91;32&#93;](#ref-32)</sup> 或点 <sup>[&#91;55&#93;](#ref-55)</sup> 中存储的值来实现。
 这些方法的连续性有助于优化，但渲染所需的随机采样成本较高，还可能产生噪声。
-我们提出一种兼具两类方法优势的新方法：3D 高斯表示能在有竞争力的训练时间内优化到当时最先进（SOTA）的视觉质量，而基于图块的泼溅方法可在多个既有数据集 [Barron et al. 2022; Hedman et al. 2018; Knapitsch et al. 2017] 上以 1080p 分辨率实时渲染出同等水平的画质（见图 1）。
+我们提出一种兼具两类方法优势的新方法：3D 高斯表示能在有竞争力的训练时间内优化到当时最先进（SOTA）的视觉质量，而基于图块的泼溅方法可在多个既有数据集 <sup>[&#91;3&#93;](#ref-3)[&#91;19&#93;](#ref-19)[&#91;23&#93;](#ref-23)</sup> 上以 1080p 分辨率实时渲染出同等水平的画质（见图 1）。
 
 我们的目标是实时渲染由多张照片拍摄的场景，并在典型真实场景上以可与此前最高效方法相比的优化速度构建场景表示。
-近期方法能够快速训练 [Fridovich-Keil and Yu et al. 2022; Müller et al. 2022]，但很难达到当时最先进的 NeRF 方法 Mip-NeRF360 [Barron et al. 2022] 的视觉质量，而后者的训练最长需要 48 小时。
+近期方法能够快速训练 <sup>[&#91;13&#93;](#ref-13)[&#91;32&#93;](#ref-32)</sup>，但很难达到当时最先进的 NeRF 方法 Mip-NeRF360 <sup>[&#91;3&#93;](#ref-3)</sup> 的视觉质量，而后者的训练最长需要 48 小时。
 速度快但质量较低的辐射场方法可视场景达到交互级的渲染速度（每秒 10–15 帧），却无法在高分辨率下实现实时渲染。
 
 我们的方案由三个主要部分组成。
 首先，我们引入灵活且富有表达力的 3D 高斯场景表示。
-我们使用与此前 NeRF 类方法相同的输入，即通过运动恢复结构（SfM）[Snavely et al. 2006] 标定的相机，并利用 SfM 自然产出的稀疏点云初始化 3D 高斯集合。
-大多数基于点的方法需要多视角立体（MVS）数据 [Aliev et al. 2020; Kopanas et al. 2021; Rückert et al. 2022]，而我们仅输入 SfM 点即可得到高质量结果。
+我们使用与此前 NeRF 类方法相同的输入，即通过运动恢复结构（SfM）<sup>[&#91;44&#93;](#ref-44)</sup> 标定的相机，并利用 SfM 自然产出的稀疏点云初始化 3D 高斯集合。
+大多数基于点的方法需要多视角立体（MVS）数据 <sup>[&#91;1&#93;](#ref-1)[&#91;25&#93;](#ref-25)[&#91;39&#93;](#ref-39)</sup>，而我们仅输入 SfM 点即可得到高质量结果。
 值得一提的是，在 NeRF 合成数据集上，即使执行随机初始化，我们的方法也能达到很高的质量。
 我们表明，3D 高斯是一项很好的选择：它既是可微的体积表示，又能投影到二维并采用标准 $\alpha$ 混合来高效光栅化，其图像形成模型与 NeRF 等价。
 方法的第二个部分是优化 3D 高斯的属性，包括三维位置、不透明度 $\alpha$、各向异性协方差及球谐（SH）系数，并与自适应密度控制交替执行，在优化过程中添加高斯，偶尔也移除高斯。
 优化过程生成了较为紧凑、非结构化且精确的场景表示（在所有测试场景中为 100 万至 500 万个高斯）。
-第三个也是最后一个部分是实时渲染方案，它使用快速 GPU 排序算法，并借鉴近期工作 [Lassner and Zollhofer 2021] 所用的基于图块的光栅化。
+第三个也是最后一个部分是实时渲染方案，它使用快速 GPU 排序算法，并借鉴近期工作 <sup>[&#91;27&#93;](#ref-27)</sup> 所用的基于图块的光栅化。
 借助 3D 高斯表示，我们可以通过排序和 $\alpha$ 混合执行符合可见性顺序的各向异性泼溅，并通过追踪遍历所需数量的已排序泼溅图元，实现快速而准确的反向传播。
 
 总的来说，我们的贡献如下。
@@ -70,32 +70,32 @@
 ## 2 相关工作
 
 我们先简要回顾传统重建方法，再讨论基于点的渲染与辐射场工作及其相似之处；辐射场涉及范围很广，因此这里只介绍直接相关的工作。
-如需了解该领域的全貌，请参阅近期的综述 [Tewari et al. 2022; Xie et al. 2022]。
+如需了解该领域的全貌，请参阅近期的综述 <sup>[&#91;49&#93;](#ref-49)[&#91;54&#93;](#ref-54)</sup>。
 
 ### 2.1 传统场景重建与渲染
 
-最早的新视角合成方法基于光场，最初采用密集采样 [Gortler et al. 1996; Levoy and Hanrahan 1996]，随后支持非结构化拍摄 [Buehler et al. 2001]。
-运动恢复结构（SfM）[Snavely et al. 2006] 的出现开辟了一个全新方向，即利用一组照片合成新视角。
+最早的新视角合成方法基于光场，最初采用密集采样 <sup>[&#91;16&#93;](#ref-16)[&#91;28&#93;](#ref-28)</sup>，随后支持非结构化拍摄 <sup>[&#91;6&#93;](#ref-6)</sup>。
+运动恢复结构（SfM）<sup>[&#91;44&#93;](#ref-44)</sup> 的出现开辟了一个全新方向，即利用一组照片合成新视角。
 SfM 在标定相机的同时估计出稀疏点云，早期这个点云用于对三维空间进行简单的可视化。
-之后，多视角立体（MVS）发展出一系列效果出色的完整三维重建算法 [Goesele et al. 2007]，进而促成多种视角合成算法 [Chaurasia et al. 2013; Eisemann et al. 2008; Hedman et al. 2018; Kopanas et al. 2021]。
+之后，多视角立体（MVS）发展出一系列效果出色的完整三维重建算法 <sup>[&#91;15&#93;](#ref-15)</sup>，进而促成多种视角合成算法 <sup>[&#91;7&#93;](#ref-7)[&#91;11&#93;](#ref-11)[&#91;19&#93;](#ref-19)[&#91;25&#93;](#ref-25)</sup>。
 这些方法都把输入图像重投影到新视角的相机中进行混合，并用几何信息引导重投影。
 这些方法在许多情况下都能得到出色的结果，但通常无法彻底解决未重建区域的问题，或消除 MVS 产生不存在的几何结构所造成的“过度重建”。
-近期神经渲染算法 [Tewari et al. 2022] 显著减少了这类伪影，并省去了在 GPU 中存放全部输入图像的高额成本，在多数方面超越了这些方法。
+近期神经渲染算法 <sup>[&#91;49&#93;](#ref-49)</sup> 显著减少了这类伪影，并省去了在 GPU 中存放全部输入图像的高额成本，在多数方面超越了这些方法。
 
 ### 2.2 神经渲染与辐射场
 
-深度学习技术很早就被用于新视角合成 [Flynn et al. 2016; Zhou et al. 2016]，卷积神经网络（CNN）被用来估计混合权重 [Hedman et al. 2018]，也被用于纹理空间方案 [Riegler and Koltun 2020; Thies et al. 2019]。
+深度学习技术很早就被用于新视角合成 <sup>[&#91;12&#93;](#ref-12)[&#91;59&#93;](#ref-59)</sup>，卷积神经网络（CNN）被用来估计混合权重 <sup>[&#91;19&#93;](#ref-19)</sup>，也被用于纹理空间方案 <sup>[&#91;38&#93;](#ref-38)[&#91;50&#93;](#ref-50)</sup>。
 依赖 MVS 几何是这些方法大多存在的主要缺点，此外，使用 CNN 生成最终渲染结果往往会引发时序闪烁。
 
-Soft3D [Penner and Zhang 2017] 开创了用于新视角合成的体积表示，后续工作将深度学习与体积光线步进结合起来 [Henzler et al. 2019; Sitzmann et al. 2019]，以连续可微的密度场表示几何。
+Soft3D <sup>[&#91;33&#93;](#ref-33)</sup> 开创了用于新视角合成的体积表示，后续工作将深度学习与体积光线步进结合起来 <sup>[&#91;22&#93;](#ref-22)[&#91;43&#93;](#ref-43)</sup>，以连续可微的密度场表示几何。
 体积光线步进渲染需要大量采样点来查询体积，因此开销很大。
-神经辐射场（NeRF）[Mildenhall et al. 2020] 引入重要性采样和位置编码以改善质量，但使用了较大的多层感知机，影响了速度。
-NeRF 的成功催生了大量同时研究质量与速度的后续方法，这些方法常引入正则化策略，当时新视角合成画质最先进的是 Mip-NeRF360 [Barron et al. 2022]。
+神经辐射场（NeRF）<sup>[&#91;31&#93;](#ref-31)</sup> 引入重要性采样和位置编码以改善质量，但使用了较大的多层感知机，影响了速度。
+NeRF 的成功催生了大量同时研究质量与速度的后续方法，这些方法常引入正则化策略，当时新视角合成画质最先进的是 Mip-NeRF360 <sup>[&#91;3&#93;](#ref-3)</sup>。
 尽管其渲染画质十分出色，训练和渲染时间仍然很长；我们能在快速训练和实时渲染的同时达到这一画质，某些情况下甚至超过它。
 
 近期方法主要通过三项设计选择加速训练和／或渲染：用空间数据结构存储（神经）特征，供体积光线步进时插值；采用不同编码；以及调整 MLP 容量。
-这些方法包括多种空间离散化形式 [Chen et al. 2022b,a; Fridovich-Keil and Yu et al. 2022; Garbin et al. 2021; Hedman et al. 2021; Reiser et al. 2021; Takikawa et al. 2021; Wu et al. 2022; Yu et al. 2021]、码本 [Takikawa et al. 2022] 和哈希表等编码 [Müller et al. 2022]，因而可以使用更小的 MLP，或完全省去神经网络 [Fridovich-Keil and Yu et al. 2022; Sun et al. 2022]。
-其中最突出的是 InstantNGP [Müller et al. 2022] 和 Plenoxels [Fridovich-Keil and Yu et al. 2022]，前者使用哈希网格和占用网格加速计算，并以较小的 MLP 表示密度和外观；后者利用稀疏体素网格插值得到连续密度场，能够完全省去神经网络。
+这些方法包括多种空间离散化形式 <sup>[&#91;8&#93;](#ref-8)[&#91;9&#93;](#ref-9)[&#91;13&#93;](#ref-13)[&#91;14&#93;](#ref-14)[&#91;21&#93;](#ref-21)[&#91;35&#93;](#ref-35)[&#91;48&#93;](#ref-48)[&#91;53&#93;](#ref-53)[&#91;57&#93;](#ref-57)</sup>、码本 <sup>[&#91;47&#93;](#ref-47)</sup> 和哈希表等编码 <sup>[&#91;32&#93;](#ref-32)</sup>，因而可以使用更小的 MLP，或完全省去神经网络 <sup>[&#91;13&#93;](#ref-13)[&#91;46&#93;](#ref-46)</sup>。
+其中最突出的是 InstantNGP <sup>[&#91;32&#93;](#ref-32)</sup> 和 Plenoxels <sup>[&#91;13&#93;](#ref-13)</sup>，前者使用哈希网格和占用网格加速计算，并以较小的 MLP 表示密度和外观；后者利用稀疏体素网格插值得到连续密度场，能够完全省去神经网络。
 两者都依赖球谐函数：前者直接表示方向效应，后者则对颜色网络的输入进行编码。
 
 > **译注：** 原文这一句按前文顺序把“直接表示方向效应”归于 InstantNGP，把“编码颜色网络输入”归于 Plenoxels。按紧邻上文对 Plenoxels 无需神经网络的描述，以及两篇论文所述实现，这里的前者和后者疑似互换。
@@ -106,13 +106,13 @@ NeRF 的成功催生了大量同时研究质量与速度的后续方法，这些
 
 ### 2.3 基于点的渲染与辐射场
 
-基于点的方法可以高效渲染彼此分离的非结构化几何样本，即点云 [Gross and Pfister 2011]。
-最简单的点采样渲染 [Grossman and Dally 1998] 以固定大小光栅化一组非结构化的点，可借助图形 API 原生支持的点图元 [Sainz and Pajarola 2004]，或采用 GPU 上的并行软件光栅化 [Laine and Karras 2011; Schütz et al. 2022]。
+基于点的方法可以高效渲染彼此分离的非结构化几何样本，即点云 <sup>[&#91;17&#93;](#ref-17)</sup>。
+最简单的点采样渲染 <sup>[&#91;18&#93;](#ref-18)</sup> 以固定大小光栅化一组非结构化的点，可借助图形 API 原生支持的点图元 <sup>[&#91;40&#93;](#ref-40)</sup>，或采用 GPU 上的并行软件光栅化 <sup>[&#91;26&#93;](#ref-26)[&#91;42&#93;](#ref-42)</sup>。
 点采样渲染忠实地反映了底层数据，但会出现空洞和锯齿，而且严格来说是不连续的。
-高质量点渲染领域的开创性工作通过“泼溅”覆盖范围大于一个像素的点图元来处理这些问题，例如使用圆盘、椭圆盘、椭球或表面元 [Botsch et al. 2005; Pfister et al. 2000; Ren et al. 2002; Zwicker et al. 2001b]。
+高质量点渲染领域的开创性工作通过“泼溅”覆盖范围大于一个像素的点图元来处理这些问题，例如使用圆盘、椭圆盘、椭球或表面元 <sup>[&#91;5&#93;](#ref-5)[&#91;34&#93;](#ref-34)[&#91;36&#93;](#ref-36)[&#91;61&#93;](#ref-61)</sup>。
 
-近期，可微的基于点的渲染方法获得了关注 [Wiles et al. 2020; Yifan et al. 2019]。
-有些方法为点附加神经特征，再使用 CNN 渲染 [Aliev et al. 2020; Rückert et al. 2022]，由此实现快速乃至实时的视角合成；不过，它们仍依赖 MVS 提供初始几何，因此也继承了 MVS 的伪影，尤其容易在无纹理区域、光亮表面或细小结构等困难情形中出现过度或不足重建。
+近期，可微的基于点的渲染方法获得了关注 <sup>[&#91;52&#93;](#ref-52)[&#91;56&#93;](#ref-56)</sup>。
+有些方法为点附加神经特征，再使用 CNN 渲染 <sup>[&#91;1&#93;](#ref-1)[&#91;39&#93;](#ref-39)</sup>，由此实现快速乃至实时的视角合成；不过，它们仍依赖 MVS 提供初始几何，因此也继承了 MVS 的伪影，尤其容易在无纹理区域、光亮表面或细小结构等困难情形中出现过度或不足重建。
 
 基于点的 $\alpha$ 混合与 NeRF 式体积渲染采用的图像形成模型本质相同。
 具体而言，沿一条光线进行体积渲染时，颜色 $C$ 由下式给出：
@@ -135,47 +135,47 @@ $$
 
 > **译注：** 式（2）后的连乘因子在原文写为 $\alpha_i$。根据式（1）的前缀和与式（3）的前缀积，该处的下标应为乘积索引 $j$。
 
-典型的基于神经点的方法（例如 [Kopanas et al. 2022, 2021]）通过混合与像素重叠的有序点集合 $\mathcal{N}$ 来计算像素颜色 $C$：
+典型的基于神经点的方法（例如 <sup>[&#91;24&#93;](#ref-24)[&#91;25&#93;](#ref-25)</sup>）通过混合与像素重叠的有序点集合 $\mathcal{N}$ 来计算像素颜色 $C$：
 
 $$
 C=\sum_{i\in\mathcal{N}}c_i\alpha_i\prod_{j=1}^{i-1}(1-\alpha_j),
 \tag{3}
 $$
 
-其中 $\mathbf{c}_i$ 是各点的颜色，$\alpha_i$ 由协方差为 $\Sigma$ 的二维高斯 [Yifan et al. 2019] 的取值乘以学习得到的逐点不透明度给出。
+其中 $\mathbf{c}_i$ 是各点的颜色，$\alpha_i$ 由协方差为 $\Sigma$ 的二维高斯 <sup>[&#91;56&#93;](#ref-56)</sup> 的取值乘以学习得到的逐点不透明度给出。
 
 从式（2）和式（3）可以清楚地看出，这两种方法采用相同的图像形成模型。
 不过，渲染算法有很大差异。
 NeRF 是隐式表示空白和占用空间的连续表示，需要代价很高的随机采样来找出式（2）中的样本，因此会带来噪声和计算开销。
 点则构成非结构化的离散表示，具有足够的灵活性，可以像 NeRF 一样添加、移除和移动几何。
-如先前工作 [Kopanas et al. 2021] 所示，这可以通过优化不透明度与位置实现，同时避开完整体积表示的缺点。
+如先前工作 <sup>[&#91;25&#93;](#ref-25)</sup> 所示，这可以通过优化不透明度与位置实现，同时避开完整体积表示的缺点。
 
-Pulsar [Lassner and Zollhofer 2021] 能够快速光栅化球体，为我们设计基于图块和排序的渲染器提供了启发。
+Pulsar <sup>[&#91;27&#93;](#ref-27)</sup> 能够快速光栅化球体，为我们设计基于图块和排序的渲染器提供了启发。
 不过，根据上述分析，我们希望对已排序的泼溅图元保留（近似的）传统 $\alpha$ 混合，以获得体积表示的优势，因此我们的光栅化遵循可见性顺序，而 Pulsar 的方法与顺序无关。
 此外，我们对像素中的所有泼溅图元反向传播梯度，并光栅化各向异性的泼溅图元。
 这些要素都有助于提高结果的视觉质量（见第 7.3 节）。
 此外，上文提到的先前方法也使用 CNN 渲染，这会造成时序不稳定。
-尽管如此，Pulsar [Lassner and Zollhofer 2021] 和 ADOP [Rückert et al. 2022] 的渲染速度激发了我们开发快速渲染方案的想法。
+尽管如此，Pulsar <sup>[&#91;27&#93;](#ref-27)</sup> 和 ADOP <sup>[&#91;39&#93;](#ref-39)</sup> 的渲染速度激发了我们开发快速渲染方案的想法。
 
-Neural Point Catacaustics [Kopanas et al. 2022] 主要研究镜面效应，其中基于点的漫反射渲染分支使用 MLP 克服了这种时序不稳定，但仍需要输入 MVS 几何。
-该类方法中最新的一项工作 [Zhang et al. 2022] 无需 MVS，也使用球谐函数处理方向；然而它仅能处理单物体场景，并且需要用掩码初始化。
-虽然它在分辨率和点数较低时速度较快，但能否扩展到典型数据集 [Barron et al. 2022; Hedman et al. 2018; Knapitsch et al. 2017] 的场景尚不明确。
+Neural Point Catacaustics <sup>[&#91;24&#93;](#ref-24)</sup> 主要研究镜面效应，其中基于点的漫反射渲染分支使用 MLP 克服了这种时序不稳定，但仍需要输入 MVS 几何。
+该类方法中最新的一项工作 <sup>[&#91;58&#93;](#ref-58)</sup> 无需 MVS，也使用球谐函数处理方向；然而它仅能处理单物体场景，并且需要用掩码初始化。
+虽然它在分辨率和点数较低时速度较快，但能否扩展到典型数据集 <sup>[&#91;3&#93;](#ref-3)[&#91;19&#93;](#ref-19)[&#91;23&#93;](#ref-23)</sup> 的场景尚不明确。
 我们使用 3D 高斯获得更灵活的场景表示，无需 MVS 几何，并使用基于图块的算法实时渲染投影后的高斯。
 
-近期一种方法 [Xu et al. 2022] 用点和径向基函数表示辐射场。
+近期一种方法 <sup>[&#91;55&#93;](#ref-55)</sup> 用点和径向基函数表示辐射场。
 该方法在优化中对点实施剪枝和增密，但采用体积光线步进，无法达到实时显示帧率。
 
-在人体表演捕捉领域，3D 高斯曾被用于表示捕获的人体 [Rhodin et al. 2015; Stoll et al. 2011]，最近也被用于结合体积光线步进完成视觉任务 [Wang et al. 2023]。
-类似情形下也有人提出神经体积图元 [Lombardi et al. 2021]。
+在人体表演捕捉领域，3D 高斯曾被用于表示捕获的人体 <sup>[&#91;37&#93;](#ref-37)[&#91;45&#93;](#ref-45)</sup>，最近也被用于结合体积光线步进完成视觉任务 <sup>[&#91;51&#93;](#ref-51)</sup>。
+类似情形下也有人提出神经体积图元 <sup>[&#91;29&#93;](#ref-29)</sup>。
 这些方法启发了我们选择 3D 高斯来表示场景，但它们聚焦于重建和渲染单个孤立物体（人体或人脸）的特定情形，因此场景的深度复杂度很低。
 我们通过优化各向异性协方差、交替执行优化与密度控制，并采用高效的深度排序来渲染，因此能够处理包含背景、具有高深度复杂度的完整复杂场景，室内室外均可。
 
 ## 3 概述
 
-我们的方法输入一组静态场景图像及对应的相机，这些相机经过 SfM [Schönberger and Frahm 2016] 标定，标定过程同时产出稀疏点云。
+我们的方法输入一组静态场景图像及对应的相机，这些相机经过 SfM <sup>[&#91;41&#93;](#ref-41)</sup> 标定，标定过程同时产出稀疏点云。
 我们以这些点创建一组 3D 高斯（第 4 节），每个高斯由位置（均值）、协方差矩阵和不透明度 $\alpha$ 定义，因而能以非常灵活的方式进行优化。
 这样得到的三维场景表示相当紧凑，部分原因在于高度各向异性的体积泼溅图元可紧凑地表示细小结构。
-辐射场与方向相关的外观分量（颜色）按照惯例用球谐函数（SH）表示 [Fridovich-Keil and Yu et al. 2022; Müller et al. 2022]。
+辐射场与方向相关的外观分量（颜色）按照惯例用球谐函数（SH）表示 <sup>[&#91;13&#93;](#ref-13)[&#91;32&#93;](#ref-32)</sup>。
 随后，我们的算法交替进行一系列 3D 高斯参数（位置、协方差、$\alpha$ 和 SH 系数）的优化，以及用于自适应控制高斯密度的操作，从而构建辐射场表示（第 5 节）。
 
 方法的效率来自基于图块的光栅化器（第 6 节），它支持各向异性泼溅图元的 $\alpha$ 混合，并借助快速排序遵循可见性顺序。
@@ -197,11 +197,11 @@ Neural Point Catacaustics [Kopanas et al. 2022] 主要研究镜面效应，其�
 为此，需要一种继承可微体积表示特性、同时具备非结构化和显式特性的图元，以支持极快的渲染。
 我们选用 3D 高斯，它是可微的，且容易投影为二维泼溅图元，因而可以快速进行 $\alpha$ 混合来渲染。
 
-我们的表示与此前使用二维点的方法 [Kopanas et al. 2021; Yifan et al. 2019] 相似，这些方法将每个点视为带法向量的小型平面圆盘。
+我们的表示与此前使用二维点的方法 <sup>[&#91;25&#93;](#ref-25)[&#91;56&#93;](#ref-56)</sup> 相似，这些方法将每个点视为带法向量的小型平面圆盘。
 由于 SfM 点极为稀疏，估计法向量十分困难。
 同样，优化由此估计出的高噪声法向量也很困难。
 我们用一组无需法向量的 3D 高斯来建模几何。
-每个高斯用世界空间中的完整三维协方差矩阵 $\Sigma$ [Zwicker et al. 2001a] 定义，以点（均值）$\mu$ 为中心：
+每个高斯用世界空间中的完整三维协方差矩阵 $\Sigma$ <sup>[&#91;60&#93;](#ref-60)</sup> 定义，以点（均值）$\mu$ 为中心：
 
 $$
 G(x)=e^{-\frac12(x)^T\Sigma^{-1}(x)}
@@ -213,7 +213,7 @@ $$
 > **译注：** 式（4）的指数在原文写作 $(x)^T\Sigma^{-1}(x)$，没有显式写出均值 $\mu$。若 $x$ 表示相对中心的位移，原式与上文一致；若 $x$ 表示世界坐标，则须在式中写为 $x-\mu$。
 
 然而，要进行渲染，必须将 3D 高斯投影到二维。
-Zwicker et al. [2001a] 展示了如何将其投影到图像空间。
+Zwicker et al. <sup>[&#91;60&#93;](#ref-60)</sup> 展示了如何将其投影到图像空间。
 给定观察变换 $W$，相机坐标中的协方差矩阵 $\Sigma'$ 为：
 
 $$
@@ -222,7 +222,7 @@ $$
 $$
 
 其中 $J$ 是投影变换的仿射近似的雅可比矩阵。
-Zwicker et al. [2001a] 还表明，去掉 $\Sigma'$ 的第三行和第三列会得到一个 $2\times2$ 的协方差矩阵，其结构和性质与先前工作 [Kopanas et al. 2021] 从带法向量的平面点出发得到的矩阵相同。
+Zwicker et al. <sup>[&#91;60&#93;](#ref-60)</sup> 还表明，去掉 $\Sigma'$ 的第三行和第三列会得到一个 $2\times2$ 的协方差矩阵，其结构和性质与先前工作 <sup>[&#91;25&#93;](#ref-25)</sup> 从带法向量的平面点出发得到的矩阵相同。
 
 一个直接的做法是优化协方差矩阵 $\Sigma$，得到表示辐射场的 3D 高斯。
 不过，协方差矩阵只有在半正定时才有物理意义。
@@ -267,12 +267,12 @@ $$
 因此，优化既要能够创建几何结构，又要能够在几何结构位置错误时将其移除或移动。
 3D 高斯协方差参数的质量对表示的紧凑性至关重要，因为大面积的均匀区域可以用少量大型各向异性高斯表示。
 
-与近期的最佳实践 [Fridovich-Keil and Yu et al. 2022; Sun et al. 2022] 一样，我们采用随机梯度下降技术进行优化，充分利用标准 GPU 加速框架，并为某些操作添加自定义 CUDA 内核。
+与近期的最佳实践 <sup>[&#91;13&#93;](#ref-13)[&#91;46&#93;](#ref-46)</sup> 一样，我们采用随机梯度下降技术进行优化，充分利用标准 GPU 加速框架，并为某些操作添加自定义 CUDA 内核。
 特别是，快速光栅化（第 6 节）对优化效率至关重要，因为光栅化是优化中的主要计算瓶颈。
 
 我们对 $\alpha$ 使用 sigmoid 激活，将其约束在 $[0,1)$ 范围内并获得平滑梯度；基于类似考虑，对协方差中的尺度使用指数激活。
 我们用各向同性高斯来估计初始协方差矩阵，各轴的尺度均等于到最近三个点的平均距离。
-我们采用类似 Plenoxels [Fridovich-Keil and Yu et al. 2022] 的标准指数衰减调度，但只对位置使用。
+我们采用类似 Plenoxels <sup>[&#91;13&#93;](#ref-13)</sup> 的标准指数衰减调度，但只对位置使用。
 损失函数由 L1 与 D-SSIM 项组合而成：
 
 $$
@@ -311,7 +311,7 @@ $$
 随后的优化会在需要时增加相应高斯的 $\alpha$，并允许我们按上文所述剔除 $\alpha$ 小于 $\epsilon_\alpha$ 的高斯。
 高斯可能变小或变大，并可能与其他高斯大幅重叠，但我们定期移除世界空间中很大的高斯，以及在观察空间中投影覆盖范围很大的高斯。
 该策略能够较好地控制高斯总数。
-模型中的高斯始终是欧氏空间中的图元；相较于其他方法 [Barron et al. 2022; Fridovich-Keil and Yu et al. 2022]，我们无需用空间压缩、扭曲或投影策略来处理远处或较大的高斯。
+模型中的高斯始终是欧氏空间中的图元；相较于其他方法 <sup>[&#91;3&#93;](#ref-3)[&#91;13&#93;](#ref-13)</sup>，我们无需用空间压缩、扭曲或投影策略来处理远处或较大的高斯。
 
 ![图 4](3DGS_译文图像/figure_04.png)
 
@@ -323,17 +323,17 @@ $$
 
 ## 6 高斯的快速可微光栅化器
 
-我们的目标是实现整体快速渲染和快速排序，以支持近似 $\alpha$ 混合，包括对各向异性的泼溅图元进行混合，同时避开以往工作 [Lassner and Zollhofer 2021] 对可接收梯度的泼溅图元数量所设的硬性上限。
+我们的目标是实现整体快速渲染和快速排序，以支持近似 $\alpha$ 混合，包括对各向异性的泼溅图元进行混合，同时避开以往工作 <sup>[&#91;27&#93;](#ref-27)</sup> 对可接收梯度的泼溅图元数量所设的硬性上限。
 
-为达到这些目标，我们受到近期软件光栅化方法 [Lassner and Zollhofer 2021] 的启发，为高斯泼溅图元设计了一个按图块运行的光栅化器，可以一次为整幅图像预排序图元，避免先前 $\alpha$ 混合方案 [Kopanas et al. 2022, 2021] 受制于逐像素排序的开销。
+为达到这些目标，我们受到近期软件光栅化方法 <sup>[&#91;27&#93;](#ref-27)</sup> 的启发，为高斯泼溅图元设计了一个按图块运行的光栅化器，可以一次为整幅图像预排序图元，避免先前 $\alpha$ 混合方案 <sup>[&#91;24&#93;](#ref-24)[&#91;25&#93;](#ref-25)</sup> 受制于逐像素排序的开销。
 我们的快速光栅化器能高效地对任意数量的已混合高斯反向传播，所需额外显存很少，每个像素仅有固定开销。
-我们的光栅化流水线完全可微，通过投影至二维（第 4 节），可以像先前的二维泼溅方法 [Kopanas et al. 2021] 那样光栅化各向异性的泼溅图元。
+我们的光栅化流水线完全可微，通过投影至二维（第 4 节），可以像先前的二维泼溅方法 <sup>[&#91;25&#93;](#ref-25)</sup> 那样光栅化各向异性的泼溅图元。
 
 我们先将屏幕分成 $16\times16$ 的图块，随后按视锥体和各图块剔除 3D 高斯。
 具体而言，只保留其 99% 置信区间与视锥体相交的高斯。
 此外，我们利用保护带直接剔除处于极端位置的高斯，即均值靠近近裁剪平面且位于视锥体外很远的高斯，因为它们投影后的二维协方差难以稳定计算。
 接着，我们根据每个高斯重叠的图块数量创建相应数量的实例，为每个实例分配一个结合观察空间深度与图块 ID 的键。
-随后用一次快速 GPU 基数排序 [Merrill and Grimshaw 2010] 按这些键对高斯排序。
+随后用一次快速 GPU 基数排序 <sup>[&#91;30&#93;](#ref-30)</sup> 按这些键对高斯排序。
 注意，点不再逐像素排序，混合仅基于此次排序。
 因此，在某些配置下，$\alpha$ 混合是近似的。
 不过，当泼溅图元接近单个像素的大小时，这种近似误差就可以忽略。
@@ -350,7 +350,7 @@ $$
 与以前的方法不同，我们不限制参与混合并接收梯度更新的图元数量。
 这样做是为了让方法能够处理并准确学习深度复杂度任意且可变的场景，而无需针对场景调整超参数。
 因此，在反向传播时，必须恢复前向传播中每个像素参与混合的完整点序列。
-一种方案是在全局内存中为每个像素储存任意长度的混合点列表 [Kopanas et al. 2021]。
+一种方案是在全局内存中为每个像素储存任意长度的混合点列表 <sup>[&#91;25&#93;](#ref-25)</sup>。
 为了避免由此造成的动态内存管理开销，我们选择再次遍历每个图块的列表，复用前向传播中已排序的高斯数组和图块区间。
 为了便于计算梯度，此时改为从后向前遍历。
 
@@ -369,7 +369,7 @@ $$
 ![图 5](3DGS_译文图像/figure_05.png)
 
 **图 5：** 我们展示本文方法与以往方法的对比，以及留出测试视角中对应的真值图像。
-从上往下依次是 Mip-NeRF360 数据集的 Bicycle、Garden、Stump、Counter 和 Room，Deep Blending 数据集 [Hedman et al. 2018] 的 Playroom 和 DrJohnson，以及 Tanks&Temples 的 Truck 和 Train。
+从上往下依次是 Mip-NeRF360 数据集的 Bicycle、Garden、Stump、Counter 和 Room，Deep Blending 数据集 <sup>[&#91;19&#93;](#ref-19)</sup> 的 Playroom 和 DrJohnson，以及 Tanks&Temples 的 Truck 和 Train。
 箭头和局部放大图标出了不易察觉的画质差异。
 
 *图中文字：* Ground Truth 为真值；Ours 为本文方法；其余三列为 Mip-NeRF360、InstantNGP 和 Plenoxels。
@@ -433,8 +433,8 @@ $$
 
 ### 7.1 实现
 
-我们使用 PyTorch 框架以 Python 实现本方法，为光栅化编写了自定义 CUDA 内核，它们扩展了以往的方法 [Kopanas et al. 2021]，并调用 NVIDIA CUB 的排序例程来进行快速基数排序 [Merrill and Grimshaw 2010]。
-我们还基于开源 SIBR [Bonopera et al. 2020] 构建了交互式查看器，用于交互浏览。
+我们使用 PyTorch 框架以 Python 实现本方法，为光栅化编写了自定义 CUDA 内核，它们扩展了以往的方法 <sup>[&#91;25&#93;](#ref-25)</sup>，并调用 NVIDIA CUB 的排序例程来进行快速基数排序 <sup>[&#91;30&#93;](#ref-30)</sup>。
+我们还基于开源 SIBR <sup>[&#91;4&#93;](#ref-4)</sup> 构建了交互式查看器，用于交互浏览。
 我们通过该实现测量了所达到的帧率。
 源代码与全部数据可以在以下地址获取：[项目主页](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)。
 
@@ -443,24 +443,24 @@ $$
 
 在缺少角度信息时，SH 系数的优化较为敏感。
 对于典型的“类 NeRF”拍摄，即在中心物体周围的整个半球内拍照观测该物体，优化效果很好。
-但如果拍摄遗漏了某些角度区域（例如拍摄场景角落或进行“由内向外”的拍摄 [Hedman et al. 2016]），优化得到的 SH 零阶分量（即基础色或漫反射色）可能完全错误。
+但如果拍摄遗漏了某些角度区域（例如拍摄场景角落或进行“由内向外”的拍摄 <sup>[&#91;20&#93;](#ref-20)</sup>），优化得到的 SH 零阶分量（即基础色或漫反射色）可能完全错误。
 为了解决这个问题，我们开始时只优化零阶分量，此后每 1,000 次迭代引入一阶 SH，直至包含全部 4 阶。
 
 ### 7.2 结果与评估
 
-**结果。** 我们在既有数据集中的 13 个真实场景以及 Blender 合成数据集 [Mildenhall et al. 2020] 上测试算法。
-具体而言，我们使用了 Mip-NeRF360 [Barron et al. 2022] 展示的完整场景集（当时 NeRF 渲染画质最先进的工作）、Tanks&Temples 数据集 [2017] 的两个场景，以及 Hedman et al. [Hedman et al. 2018] 提供的两个场景。
+**结果。** 我们在既有数据集中的 13 个真实场景以及 Blender 合成数据集 <sup>[&#91;31&#93;](#ref-31)</sup> 上测试算法。
+具体而言，我们使用了 Mip-NeRF360 <sup>[&#91;3&#93;](#ref-3)</sup> 展示的完整场景集（当时 NeRF 渲染画质最先进的工作）、Tanks&Temples 数据集 <sup>[&#91;23&#93;](#ref-23)</sup> 的两个场景，以及 Hedman et al. <sup>[&#91;19&#93;](#ref-19)</sup> 提供的两个场景。
 所选场景的拍摄方式差异很大，涵盖有界的室内场景和大规模无界室外环境。
 评估中的全部实验使用同一套超参数。
 除 Mip-NeRF360（见下文）以外，报告的全部结果都在 A6000 GPU 上获得。
 
 补充材料为部分场景展示了一段沿相机路径渲染的视频，包含距离输入照片视角较远的视角。
 
-**真实场景。** 就画质而言，论文写作时最先进的是 Mip-NeRF360 [Barron et al. 2021]。
+**真实场景。** 就画质而言，论文写作时最先进的是 Mip-NeRF360 <sup>[&#91;2&#93;](#ref-2)</sup>。
 我们将该方法作为画质基准进行比较。
-此外，还与当时两种最新的快速 NeRF 方法进行比较，即 InstantNGP [Müller et al. 2022] 和 Plenoxels [Fridovich-Keil and Yu et al. 2022]。
+此外，还与当时两种最新的快速 NeRF 方法进行比较，即 InstantNGP <sup>[&#91;32&#93;](#ref-32)</sup> 和 Plenoxels <sup>[&#91;13&#93;](#ref-13)</sup>。
 
-> **译注：** 原文这一处将 Mip-NeRF360 引为 [Barron et al. 2021]，参考文献中 2021 年条目对应 Mip-NeRF，Mip-NeRF 360 对应 2022 年条目。
+> **译注：** 原文在此为 Mip-NeRF360 引用了 2021 年发表的 Mip-NeRF <sup>[&#91;2&#93;](#ref-2)</sup>，Mip-NeRF 360 对应 2022 年的条目 <sup>[&#91;3&#93;](#ref-3)</sup>。
 
 我们按照 Mip-NeRF360 建议的方法划分训练集和测试集，每隔 8 张选取一张照片作为测试样本，用文献中最常见的标准指标 PSNR、L-PIPS 和 SSIM 作一致且有意义的比较，结果见表 1。
 表中各以往方法的数据都来自我们运行相应作者的代码，唯独 Mip-NeRF360 在其自身数据集上的结果直接摘自原论文，以免混淆当时最先进的结果。
@@ -486,7 +486,7 @@ $$
 我们在补充视频和网页中提供了沿远距离相机路径的对比。
 即使从远处看，我们的方法通常也能保留训练视角覆盖充分区域的视觉细节，以往方法并非总能做到。
 
-**有界合成场景。** 除了真实场景，我们也在 Blender 合成数据集 [Mildenhall et al. 2020] 上评估本方法。
+**有界合成场景。** 除了真实场景，我们也在 Blender 合成数据集 <sup>[&#91;31&#93;](#ref-31)</sup> 上评估本方法。
 这些场景的视角覆盖完整、尺寸有限，并且提供精确的相机参数。
 在这种情况下，即使随机初始化，我们也能取得当时最先进的结果：在包住场景边界的体积内均匀随机地布置 100K 个高斯，再开始训练。
 我们的方法会迅速将它们自动剪枝到约 6–10K 个有效高斯。
@@ -496,7 +496,7 @@ $$
 训练后的合成场景渲染速度为 180–300 FPS。
 
 **紧凑性。** 与以前的显式场景表示相比，我们在优化中使用的各向异性高斯可以用更少的参数建模复杂形状。
-为展示这一点，我们将本方法与 [Zhang et al. 2022] 得到的高度紧凑的点模型进行了比较。
+为展示这一点，我们将本方法与 <sup>[&#91;58&#93;](#ref-58)</sup> 得到的高度紧凑的点模型进行了比较。
 我们从该方法通过带前景掩码的空间雕刻所获得的初始点云出发，一直优化到与其报告的 PSNR 持平。
 通常这一过程在 2–4 分钟内完成。
 约使用其四分之一的点数，我们就能超过其报告的指标，平均模型大小为 3.8 MB，而对方为 9 MB。
@@ -549,7 +549,7 @@ $$
 
 *图中文字：* No Split-5k 为禁用拆分、运行 5,000 次迭代；No Clone-5k 为禁用克隆、运行 5,000 次迭代；Full-5k 为使用完整方法、运行 5,000 次迭代。
 
-**接收梯度的泼溅图元深度复杂度无上限。** 我们评估了 Pulsar [Lassner and Zollhofer 2021] 所建议的做法，即只对最前方的 $N$ 个点计算梯度，看看能否在维持画质的同时提高速度。
+**接收梯度的泼溅图元深度复杂度无上限。** 我们评估了 Pulsar <sup>[&#91;27&#93;](#ref-27)</sup> 所建议的做法，即只对最前方的 $N$ 个点计算梯度，看看能否在维持画质的同时提高速度。
 在该测试中，我们选择 $N=10$，这是 Pulsar 默认值的两倍，但梯度计算的近似误差过大，造成优化不稳定。
 在 Truck 场景中，PSNR 下降了 11 dB（见表 3 的 Limited-BW）；Garden 场景的视觉结果见图 9。
 
@@ -596,7 +596,7 @@ $$
 不过，如果仔细地用底层实现优化逻辑（类似 InstantNGP），则有望大幅降低这一数值。
 渲染训练好的场景时，需要足够的显存储存完整模型（大型场景需数百 MB），光栅化器还额外需要 30–500 MB，具体取决于场景大小和图像分辨率。
 我们注意到，本方法的内存用量有许多可进一步降低之处。
-点云压缩是一个研究充分的领域 [De Queiroz and Chou 2016]，值得研究怎样将这类方法用于我们的表示。
+点云压缩是一个研究充分的领域 <sup>[&#91;10&#93;](#ref-10)</sup>，值得研究怎样将这类方法用于我们的表示。
 
 ![图 11](3DGS_译文图像/figure_11.png)
 
@@ -623,7 +623,7 @@ Mip-NeRF360 有漂浮伪影和颗粒感（左图前景），而我们的方法�
 
 我们为了便于他人使用而基于 PyTorch 实现此方案，大部分（约 80%）训练时间花在 Python 代码上。
 只有光栅化例程用经过优化的 CUDA 内核实现。
-我们预计，像 InstantNGP [Müller et al. 2022] 那样把其余优化过程全部移植到 CUDA，可使对性能有较高要求的应用进一步获得显著加速。
+我们预计，像 InstantNGP <sup>[&#91;32&#93;](#ref-32)</sup> 那样把其余优化过程全部移植到 CUDA，可使对性能有较高要求的应用进一步获得显著加速。
 
 我们也展示了基于实时渲染原理设计方法的重要性，这使我们能够充分利用 GPU 的处理能力以及软件光栅化流水线架构的速度。
 这些设计选择对训练和实时渲染性能都至关重要，使我们比先前采用体积光线步进的方法更有性能优势。
@@ -641,7 +641,127 @@ Mip-NeRF360 有漂浮伪影和颗粒感（左图前景），而我们的方法�
 
 ## 参考文献
 
-原文参考文献共 61 条，见 [3DGS.pdf](3DGS.pdf) 第 12–13 页。
+<a id="ref-1"></a>[1] Kara-Ali Aliev, Artem Sevastopolsky, Maria Kolos, Dmitry Ulyanov, and Victor Lempitsky. 2020. Neural Point-Based Graphics. In Computer Vision – ECCV 2020: 16th European Conference, Glasgow, UK, August 23–28, 2020, Proceedings, Part XXII. 696– 712.
+
+<a id="ref-2"></a>[2] Jonathan T Barron, Ben Mildenhall, Matthew Tancik, Peter Hedman, Ricardo Martin-Brualla, and Pratul P Srinivasan. 2021. Mip-nerf: A multiscale representation for anti-aliasing neural radiance fields. In Proceedings of the IEEE/CVF International Conference on Computer Vision. 5855–5864.
+
+<a id="ref-3"></a>[3] Jonathan T. Barron, Ben Mildenhall, Dor Verbin, Pratul P. Srinivasan, and Peter Hedman. 2022. Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields. CVPR (2022).
+
+<a id="ref-4"></a>[4] Sebastien Bonopera, Jerome Esnault, Siddhant Prakash, Simon Rodriguez, Theo Thonat, Mehdi Benadel, Gaurav Chaurasia, Julien Philip, and George Drettakis. 2020. sibr: A System for Image Based Rendering. <https://gitlab.inria.fr/sibr/sibr_core>
+
+<a id="ref-5"></a>[5] Mario Botsch, Alexander Hornung, Matthias Zwicker, and Leif Kobbelt. 2005. High-Quality Surface Splatting on Today’s GPUs. In Proceedings of the Second Eurographics / IEEE VGTC Conference on Point-Based Graphics (New York, USA) (SPBG’05). Eurographics Association, Goslar, DEU, 17–24.
+
+<a id="ref-6"></a>[6] Chris Buehler, Michael Bosse, Leonard McMillan, Steven Gortler, and Michael Cohen. 2001. Unstructured lumigraph rendering. In Proc. SIGGRAPH.
+
+<a id="ref-7"></a>[7] Gaurav Chaurasia, Sylvain Duchene, Olga Sorkine-Hornung, and George Drettakis. 2013. Depth synthesis and local warps for plausible image-based navigation. ACM Transactions on Graphics (TOG) 32, 3 (2013), 1–12.
+
+<a id="ref-8"></a>[8] Anpei Chen, Zexiang Xu, Andreas Geiger, Jingyi Yu, and Hao Su. 2022b. TensoRF: Tensorial Radiance Fields. In European Conference on Computer Vision (ECCV).
+
+<a id="ref-9"></a>[9] Zhiqin Chen, Thomas Funkhouser, Peter Hedman, and Andrea Tagliasacchi. 2022a. MobileNeRF: Exploiting the Polygon Rasterization Pipeline for Efficient Neural Field Rendering on Mobile Architectures. arXiv preprint arXiv:2208.00277 (2022).
+
+<a id="ref-10"></a>[10] Ricardo L De Queiroz and Philip A Chou. 2016. Compression of 3D point clouds using a region-adaptive hierarchical transform. IEEE Transactions on Image Processing 25, 8 (2016), 3947–3956.
+
+<a id="ref-11"></a>[11] Martin Eisemann, Bert De Decker, Marcus Magnor, Philippe Bekaert, Edilson De Aguiar, Naveed Ahmed, Christian Theobalt, and Anita Sellent. 2008. Floating textures. In Computer graphics forum, Vol. 27. Wiley Online Library, 409–418.
+
+<a id="ref-12"></a>[12] John Flynn, Ivan Neulander, James Philbin, and Noah Snavely. 2016. Deepstereo: Learning to predict new views from the world’s imagery. In CVPR.
+
+<a id="ref-13"></a>[13] Fridovich-Keil and Yu, Matthew Tancik, Qinhong Chen, Benjamin Recht, and Angjoo Kanazawa. 2022. Plenoxels: Radiance Fields without Neural Networks. In CVPR.
+
+<a id="ref-14"></a>[14] Stephan J. Garbin, Marek Kowalski, Matthew Johnson, Jamie Shotton, and Julien Valentin. 2021. FastNeRF: High-Fidelity Neural Rendering at 200FPS. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV). 14346–14355.
+
+<a id="ref-15"></a>[15] Michael Goesele, Noah Snavely, Brian Curless, Hugues Hoppe, and Steven M Seitz. 2007. Multi-view stereo for community photo collections. In ICCV.
+
+<a id="ref-16"></a>[16] Steven J Gortler, Radek Grzeszczuk, Richard Szeliski, and Michael F Cohen. 1996. The lumigraph. In Proceedings of the 23rd annual conference on Computer graphics and interactive techniques. 43–54.
+
+<a id="ref-17"></a>[17] Markus Gross and Hanspeter (Eds) Pfister. 2011. Point-based graphics. Elsevier.
+
+<a id="ref-18"></a>[18] Jeff P. Grossman and William J. Dally. 1998. Point Sample Rendering. In Rendering Techniques.
+
+<a id="ref-19"></a>[19] Peter Hedman, Julien Philip, True Price, Jan-Michael Frahm, George Drettakis, and Gabriel Brostow. 2018. Deep blending for free-viewpoint image-based rendering. ACM Trans. on Graphics (TOG) 37, 6 (2018).
+
+<a id="ref-20"></a>[20] Peter Hedman, Tobias Ritschel, George Drettakis, and Gabriel Brostow. 2016. Scalable Inside-Out Image-Based Rendering. ACM Transactions on Graphics (SIGGRAPH Asia Conference Proceedings) 35, 6 (December 2016). <http://www-sop.inria.fr/reves/Basilic/2016/HRDB16>
+
+<a id="ref-21"></a>[21] Peter Hedman, Pratul P. Srinivasan, Ben Mildenhall, Jonathan T. Barron, and Paul Debevec. 2021. Baking Neural Radiance Fields for Real-Time View Synthesis. ICCV (2021).
+
+<a id="ref-22"></a>[22] Philipp Henzler, Niloy J Mitra, and Tobias Ritschel. 2019. Escaping plato’s cave: 3d shape from adversarial rendering. In Proceedings of the IEEE/CVF International Conference on Computer Vision. 9984–9993.
+
+<a id="ref-23"></a>[23] Arno Knapitsch, Jaesik Park, Qian-Yi Zhou, and Vladlen Koltun. 2017. Tanks and temples: Benchmarking large-scale scene reconstruction. ACM Transactions on Graphics (ToG) 36, 4 (2017), 1–13.
+
+<a id="ref-24"></a>[24] Georgios Kopanas, Thomas Leimkühler, Gilles Rainer, Clément Jambon, and George Drettakis. 2022. Neural Point Catacaustics for Novel-View Synthesis of Reflections. ACM Transactions on Graphics (SIGGRAPH Asia Conference Proceedings) 41, 6 (2022), 201. <http://www-sop.inria.fr/reves/Basilic/2022/KLRJD22>
+
+<a id="ref-25"></a>[25] Georgios Kopanas, Julien Philip, Thomas Leimkühler, and George Drettakis. 2021. Point-Based Neural Rendering with Per-View Optimization. Computer Graphics Forum 40, 4 (2021), 29–43. <https://doi.org/10.1111/cgf.14339>
+
+<a id="ref-26"></a>[26] Samuli Laine and Tero Karras. 2011. High-performance software rasterization on GPUs. In Proceedings of the ACM SIGGRAPH Symposium on High Performance Graphics. 79–88.
+
+<a id="ref-27"></a>[27] Christoph Lassner and Michael Zollhofer. 2021. Pulsar: Efficient Sphere-Based Neural Rendering. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). 1440–1449.
+
+<a id="ref-28"></a>[28] Marc Levoy and Pat Hanrahan. 1996. Light field rendering. In Proceedings of the 23rd annual conference on Computer graphics and interactive techniques. 31–42.
+
+<a id="ref-29"></a>[29] Stephen Lombardi, Tomas Simon, Gabriel Schwartz, Michael Zollhoefer, Yaser Sheikh, and Jason Saragih. 2021. Mixture of volumetric primitives for efficient neural rendering. ACM Transactions on Graphics (TOG) 40, 4 (2021), 1–13.
+
+<a id="ref-30"></a>[30] Duane G Merrill and Andrew S Grimshaw. 2010. Revisiting sorting for GPGPU stream architectures. In Proceedings of the 19th international conference on Parallel architectures and compilation techniques. 545–546.
+
+<a id="ref-31"></a>[31] Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng. 2020. NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis. In ECCV.
+
+<a id="ref-32"></a>[32] Thomas Müller, Alex Evans, Christoph Schied, and Alexander Keller. 2022. Instant Neural Graphics Primitives with a Multiresolution Hash Encoding. ACM Trans. Graph. 41, 4, Article 102 (July 2022), 15 pages. <https://doi.org/10.1145/3528223.3530127>
+
+<a id="ref-33"></a>[33] Eric Penner and Li Zhang. 2017. Soft 3D reconstruction for view synthesis. ACM Transactions on Graphics (TOG) 36, 6 (2017), 1–11.
+
+<a id="ref-34"></a>[34] Hanspeter Pfister, Matthias Zwicker, Jeroen van Baar, and Markus Gross. 2000. Surfels: Surface Elements as Rendering Primitives. In Proceedings of the 27th Annual Conference on Computer Graphics and Interactive Techniques (SIGGRAPH ’00). ACM Press/Addison-Wesley Publishing Co., USA, 335–342. <https://doi.org/10.1145/344779.344936>
+
+<a id="ref-35"></a>[35] Christian Reiser, Songyou Peng, Yiyi Liao, and Andreas Geiger. 2021. KiloNeRF: Speeding up Neural Radiance Fields with Thousands of Tiny MLPs. In International Conference on Computer Vision (ICCV).
+
+<a id="ref-36"></a>[36] Liu Ren, Hanspeter Pfister, and Matthias Zwicker. 2002. Object Space EWA Surface Splatting: A Hardware Accelerated Approach to High Quality Point Rendering. Computer Graphics Forum 21 (2002).
+
+<a id="ref-37"></a>[37] Helge Rhodin, Nadia Robertini, Christian Richardt, Hans-Peter Seidel, and Christian Theobalt. 2015. A versatile scene model with differentiable visibility applied to generative pose estimation. In Proceedings of the IEEE International Conference on Computer Vision. 765–773.
+
+<a id="ref-38"></a>[38] Gernot Riegler and Vladlen Koltun. 2020. Free view synthesis. In European Conference on Computer Vision. Springer, 623–640.
+
+<a id="ref-39"></a>[39] Darius Rückert, Linus Franke, and Marc Stamminger. 2022. ADOP: Approximate Differentiable One-Pixel Point Rendering. ACM Trans. Graph. 41, 4, Article 99 (jul 2022), 14 pages. <https://doi.org/10.1145/3528223.3530122>
+
+<a id="ref-40"></a>[40] Miguel Sainz and Renato Pajarola. 2004. Point-based rendering techniques. Computers and Graphics 28, 6 (2004), 869–879. <https://doi.org/10.1016/j.cag.2004.08.014>
+
+<a id="ref-41"></a>[41] Johannes Lutz Schönberger and Jan-Michael Frahm. 2016. Structure-from-Motion Revisited. In Conference on Computer Vision and Pattern Recognition (CVPR).
+
+<a id="ref-42"></a>[42] Markus Schütz, Bernhard Kerbl, and Michael Wimmer. 2022. Software Rasterization of 2 Billion Points in Real Time. Proc. ACM Comput. Graph. Interact. Tech. 5, 3, Article 24 (jul 2022), 17 pages. <https://doi.org/10.1145/3543863>
+
+<a id="ref-43"></a>[43] Vincent Sitzmann, Justus Thies, Felix Heide, Matthias Nießner, Gordon Wetzstein, and Michael Zollhofer. 2019. Deepvoxels: Learning persistent 3d feature embeddings. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. 2437–2446.
+
+<a id="ref-44"></a>[44] Noah Snavely, Steven M Seitz, and Richard Szeliski. 2006. Photo tourism: exploring photo collections in 3D. In Proc. SIGGRAPH.
+
+<a id="ref-45"></a>[45] Carsten Stoll, Nils Hasler, Juergen Gall, Hans-Peter Seidel, and Christian Theobalt. 2011. Fast articulated motion tracking using a sums of gaussians body model. In 2011 International Conference on Computer Vision. IEEE, 951–958.
+
+<a id="ref-46"></a>[46] Cheng Sun, Min Sun, and Hwann-Tzong Chen. 2022. Direct Voxel Grid Optimization: Super-fast Convergence for Radiance Fields Reconstruction. In CVPR.
+
+<a id="ref-47"></a>[47] Towaki Takikawa, Alex Evans, Jonathan Tremblay, Thomas Müller, Morgan McGuire, Alec Jacobson, and Sanja Fidler. 2022. Variable bitrate neural fields. In ACM SIGGRAPH 2022 Conference Proceedings. 1–9.
+
+<a id="ref-48"></a>[48] Towaki Takikawa, Joey Litalien, Kangxue Yin, Karsten Kreis, Charles Loop, Derek Nowrouzezahrai, Alec Jacobson, Morgan McGuire, and Sanja Fidler. 2021. Neural Geometric Level of Detail: Real-time Rendering with Implicit 3D Shapes. (2021).
+
+<a id="ref-49"></a>[49] Ayush Tewari, Justus Thies, Ben Mildenhall, Pratul Srinivasan, Edgar Tretschk, W Yifan, Christoph Lassner, Vincent Sitzmann, Ricardo Martin-Brualla, Stephen Lombardi, et al. 2022. Advances in neural rendering. In Computer Graphics Forum, Vol. 41. Wiley Online Library, 703–735.
+
+<a id="ref-50"></a>[50] Justus Thies, Michael Zollhöfer, and Matthias Nießner. 2019. Deferred neural rendering: Image synthesis using neural textures. ACM Transactions on Graphics (TOG) 38, 4 (2019), 1–12.
+
+<a id="ref-51"></a>[51] Angtian Wang, Peng Wang, Jian Sun, Adam Kortylewski, and Alan Yuille. 2023. VoGE: A Differentiable Volume Renderer using Gaussian Ellipsoids for Analysis-by-Synthesis. In The Eleventh International Conference on Learning Representations. <https://openreview.net/forum?id=AdPJb9cud_Y>
+
+<a id="ref-52"></a>[52] Olivia Wiles, Georgia Gkioxari, Richard Szeliski, and Justin Johnson. 2020. Synsin: End-to-end view synthesis from a single image. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. 7467–7477.
+
+<a id="ref-53"></a>[53] Xiuchao Wu, Jiamin Xu, Zihan Zhu, Hujun Bao, Qixing Huang, James Tompkin, and Weiwei Xu. 2022. Scalable Neural Indoor Scene Rendering. ACM Transactions on Graphics (TOG) (2022).
+
+<a id="ref-54"></a>[54] Yiheng Xie, Towaki Takikawa, Shunsuke Saito, Or Litany, Shiqin Yan, Numair Khan, Federico Tombari, James Tompkin, Vincent Sitzmann, and Srinath Sridhar. 2022. Neural fields in visual computing and beyond. In Computer Graphics Forum, Vol. 41. Wiley Online Library, 641–676.
+
+<a id="ref-55"></a>[55] Qiangeng Xu, Zexiang Xu, Julien Philip, Sai Bi, Zhixin Shu, Kalyan Sunkavalli, and Ulrich Neumann. 2022. Point-nerf: Point-based neural radiance fields. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. 5438–5448.
+
+<a id="ref-56"></a>[56] Wang Yifan, Felice Serena, Shihao Wu, Cengiz Öztireli, and Olga Sorkine-Hornung. 2019. Differentiable surface splatting for point-based geometry processing. ACM Transactions on Graphics (TOG) 38, 6 (2019), 1–14.
+
+<a id="ref-57"></a>[57] Alex Yu, Ruilong Li, Matthew Tancik, Hao Li, Ren Ng, and Angjoo Kanazawa. 2021. PlenOctrees for Real-time Rendering of Neural Radiance Fields. In ICCV.
+
+<a id="ref-58"></a>[58] Qiang Zhang, Seung-Hwan Baek, Szymon Rusinkiewicz, and Felix Heide. 2022. Differentiable Point-Based Radiance Fields for Efficient View Synthesis. In SIGGRAPH Asia 2022 Conference Papers (Daegu, Republic of Korea) (SA ’22). Association for Computing Machinery, New York, NY, USA, Article 7, 12 pages. <https://doi.org/10.1145/3550469.3555413>
+
+<a id="ref-59"></a>[59] Tinghui Zhou, Shubham Tulsiani, Weilun Sun, Jitendra Malik, and Alexei A Efros. 2016. View synthesis by appearance flow. In European conference on computer vision. Springer, 286–301.
+
+<a id="ref-60"></a>[60] Matthias Zwicker, Hanspeter Pfister, Jeroen Van Baar, and Markus Gross. 2001a. EWA volume splatting. In Proceedings Visualization, 2001. VIS’01. IEEE, 29–538.
+
+<a id="ref-61"></a>[61] Matthias Zwicker, Hanspeter Pfister, Jeroen van Baar, and Markus Gross. 2001b. Surface Splatting. In Proceedings of the 28th Annual Conference on Computer Graphics and Interactive Techniques (SIGGRAPH ’01). Association for Computing Machinery, New York, NY, USA, 371–378. <https://doi.org/10.1145/383259.383300>
 
 ## 附录 A 梯度计算细节
 
@@ -772,13 +892,13 @@ end while
 **排序。** 我们的设计假设有大量小型泼溅图元，因此在每帧开始时用一次基数排序将图元排序。
 我们把屏幕分成 $16\times 16$ 像素的图块（或称分箱）。
 每个泼溅图元在与之重叠的每个 $16\times16$ 图块中创建一个实例，从而为各图块建立图元列表。
-这会适度增加要处理的高斯数量，不过，控制流更简单，且经过优化的 GPU 基数排序 [Merrill and Grimshaw 2010] 并行度很高，抵消了这项开销。
+这会适度增加要处理的高斯数量，不过，控制流更简单，且经过优化的 GPU 基数排序 <sup>[&#91;30&#93;](#ref-30)</sup> 并行度很高，抵消了这项开销。
 我们为每个泼溅图元实例分配一个最多 64 位的键，低 32 位编码投影深度，高位编码与之重叠的图块索引。
 索引所占位数取决于当前分辨率下的图块数量。
 因此，用一次基数排序即可并行确定所有泼溅图元的深度顺序。
 排序完成后，通过确定已排序数组中图块 ID 相同的各段的起点和终点，我们可以高效地生成待处理的逐图块高斯列表。
 这一过程是并行的，为数组的每个 64 位元素启动一个线程，将其高 32 位与两个相邻元素的高 32 位进行比较。
-相较于 [Lassner and Zollhofer 2021]，我们的光栅化完全消除了对图元的串行处理步骤，并为前向传播生成了更紧凑的逐图块遍历列表。
+相较于 <sup>[&#91;27&#93;](#ref-27)</sup>，我们的光栅化完全消除了对图元的串行处理步骤，并为前向传播生成了更紧凑的逐图块遍历列表。
 算法 2 给出了光栅化方法的流程概览。
 
 **算法 2：** 3D 高斯的 GPU 软件光栅化
